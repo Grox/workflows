@@ -1,0 +1,46 @@
+{
+  "schema": "project-knowledge/1",
+  "project_id": "grox-test",
+  "purpose": "Proyecto mínimo de prueba para validar que el modelo entiende una arquitectura desde un catálogo semántico del propietario, localiza solo los archivos relevantes y prepara modificaciones con DCE sin cargar el repositorio completo.",
+  "components": [
+    {
+      "id": "ledger-format",
+      "purpose": "Define la versión del formato de los registros y los datos mínimos que identifica una entrada del ledger.",
+      "anchors": [
+        "src/ledger.py"
+      ],
+      "test_anchors": [
+        "tests/test_ledger.py"
+      ],
+      "invariants": [
+        "FORMAT_VERSION debe ser un entero positivo.",
+        "Los importes se almacenan como unidades menores enteras."
+      ],
+      "relations": [
+        {
+          "target": "category-summary",
+          "reason": "Los resúmenes consumen registros validados por el ledger."
+        }
+      ]
+    },
+    {
+      "id": "category-summary",
+      "purpose": "Calcula totales agregados por categoría a partir de entradas validadas.",
+      "anchors": [
+        "src/summary.py"
+      ],
+      "test_anchors": [
+        "tests/test_ledger.py"
+      ],
+      "invariants": [
+        "Los totales se agregan por categoría sin modificar las entradas."
+      ],
+      "relations": [
+        {
+          "target": "ledger-format",
+          "reason": "La agregación consume las entradas que define el ledger."
+        }
+      ]
+    }
+  ]
+}
