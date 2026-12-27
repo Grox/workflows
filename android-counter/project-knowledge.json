@@ -1,1 +1,61 @@
-DCE_APP_PLACEHOLDER
+{
+  "schema": "project-knowledge/1",
+  "project_id": "mi-contador-android",
+  "purpose": "Aplicación Android nativa y offline para contar unidades, conservar el valor localmente y producir un APK de depuración instalable mediante el build centralizado de DCE.",
+  "components": [
+    {
+      "id": "counter-screen",
+      "purpose": "Presenta el contador y permite sumar, restar o reiniciarlo; persiste el valor con SharedPreferences.",
+      "anchors": [
+        "app/src/main/java/com/grox/micontador/MainActivity.java"
+      ],
+      "test_anchors": [],
+      "invariants": [
+        "Cada interacción actualiza la interfaz y persiste el nuevo valor.",
+        "La aplicación no requiere conexión de red."
+      ],
+      "relations": [
+        {
+          "target": "counter-logic",
+          "reason": "La pantalla delega las operaciones aritméticas en la lógica pura del contador."
+        }
+      ]
+    },
+    {
+      "id": "counter-logic",
+      "purpose": "Contiene las operaciones deterministas de incremento y decremento, con protección contra desbordamiento.",
+      "anchors": [
+        "app/src/main/java/com/grox/micontador/CounterLogic.java"
+      ],
+      "test_anchors": [
+        "app/src/test/java/com/grox/micontador/CounterLogicTest.java"
+      ],
+      "invariants": [
+        "Incrementar Integer.MAX_VALUE conserva el valor máximo.",
+        "Decrementar Integer.MIN_VALUE conserva el valor mínimo."
+      ],
+      "relations": []
+    },
+    {
+      "id": "apk-build",
+      "purpose": "Documenta la compilación y validación de la aplicación mediante la capacidad Android compartida de DCE.",
+      "anchors": [
+        "README.md"
+      ],
+      "test_anchors": [
+        "app/src/test/java/com/grox/micontador/CounterLogicTest.java"
+      ],
+      "invariants": [
+        "El repositorio del proyecto no incorpora un workflow de GitHub Actions propio.",
+        "DCE EXTERNAL APPLY ejecuta pruebas unitarias y assembleDebug cuando project_root identifica un proyecto Android Gradle.",
+        "El APK debug se publica como artefacto del workflow central de DCE."
+      ],
+      "relations": [
+        {
+          "target": "counter-screen",
+          "reason": "El APK contiene la pantalla y la lógica de la aplicación."
+        }
+      ]
+    }
+  ]
+}
