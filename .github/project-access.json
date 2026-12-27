@@ -1,0 +1,51 @@
+{
+  "schema_version": "project-access/1",
+  "repository": {
+    "full_name": "Grox/workflows",
+    "repository_id": 1377923762,
+    "owner_id": 2460673
+  },
+  "revoked_actor_ids": [],
+  "grants": [
+    {
+      "actor_id": 2460673,
+      "actor_login": "Grox",
+      "status": "active",
+      "expires_at": null,
+      "capabilities": [
+        "inspect",
+        "preview",
+        "publish"
+      ],
+      "allowed_operations": [
+        "file.read",
+        "file.range",
+        "python.syntax",
+        "json.syntax",
+        "python.symbol",
+        "python.imports",
+        "python.reverse_imports",
+        "text.references",
+        "git.diff",
+        "transform.preview_replace_exact",
+        "external.actions.runs",
+        "external.transform.apply_replace_exact",
+        "source.locate",
+        "file.verify",
+        "project.change.preview",
+        "project.knowledge.lookup"
+      ],
+      "allowed_path_prefixes": [
+        ""
+      ],
+      "allow_repository_root": true,
+      "allow_unscoped_operations": [
+        "python.reverse_imports",
+        "text.references",
+        "git.diff",
+        "external.actions.runs",
+        "project.knowledge.lookup"
+      ]
+    }
+  ]
+}
