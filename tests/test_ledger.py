@@ -15,6 +15,9 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(entry["amount_minor"], 1250)
         self.assertEqual(entry["format_version"], FORMAT_VERSION)
 
+        uppercase_entry = create_entry(1250, "  ALIMENTOS  ")
+        self.assertEqual(uppercase_entry["category"], "alimentos")
+
     def test_invalid_amount_is_rejected(self):
         with self.assertRaises(ValueError):
             create_entry(0, "alimentos")

@@ -14,7 +14,8 @@
       ],
       "invariants": [
         "FORMAT_VERSION debe ser un entero positivo.",
-        "Los importes se almacenan como unidades menores enteras."
+        "Los importes se almacenan como unidades menores enteras.",
+        "Las etiquetas de categoría se normalizan quitando espacios y usando minúsculas."
       ],
       "relations": [
         {
